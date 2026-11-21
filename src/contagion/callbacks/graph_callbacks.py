@@ -20,6 +20,7 @@ from contagion.validators import validate_int
     Output("cytoscape", "stylesheet"),
     Output("base-stylesheet", "data"),
     Output("highlighted-node", "data"),
+    Output("graph-store", "data", allow_duplicate=True),
     # Inputs below
     Input("graph-store", "data"),
     Input(GraphOptions.Edges.DISPLAY_FILTER, "value"),
@@ -42,7 +43,8 @@ from contagion.validators import validate_int
     Input(GraphOptions.Nodes.LABEL_ANNOTATION_SELECTOR, "value"),
     Input(GraphOptions.Nodes.SIZE_SELECTOR, "value"),
     Input(GraphOptions.Nodes.SHAPE_SELECTOR, "value"),
-    Input(GraphOptions.Edges.CURVE_STYLE_SELECTOR, "value")
+    Input(GraphOptions.Edges.CURVE_STYLE_SELECTOR, "value"),
+    prevent_initial_call=True,
 )
 def update_elements(graph_data, selected_edge_labels, selected_layout,
                     scale_toggle, annotation_field, label_position, threshold,
@@ -144,7 +146,40 @@ def update_elements(graph_data, selected_edge_labels, selected_layout,
                       )},
                  ]
 
-    return elements, layout, stylesheet, stylesheet, None
+    # logger.debug(
+    #     '------------------------------------------------------------------')
+    # logger.debug(f'We have nodes: {nodes}')
+    # logger.debug(
+    #     '------------------------------------------------------------------')
+    # logger.debug(f'Filtered nodes: {filtered_nodes}')
+    # logger.debug(
+    #     '------------------------------------------------------------------')
+    for n in nodes:
+        cur_id = n['data']['id']
+        for fn in filtered_nodes:
+            if cur_id == fn['data']['id']:
+                n.update(fn)
+        # logger.debug(f'Node: {n}')
+    # logger.debug(
+    #         '------------------------------------------------------------------')
+    # logger.debug(f'We have nodes: {nodes}')
+    # logger.debug(
+    #         '------------------------------------------------------------------')
+        # if n["data"]["id"] in filtered_nodes:
+        #     logger.debug(f'Found node {n} in filtered nodes')
+            # logger.debug(f'{n.update(filtered_nodes[n])}')
+    # update_graph_store_nodes = graph_data['nodes'].update(filtered_nodes)
+    # update_graph_store_edges = graph_data['edges'].update(filtered_edges)
+    update_graph_store = {
+        'nodes': nodes,
+        'edges': edges
+    }
+    # update_graph_store = graph_data
+    # update_graph_store = {
+    #     "nodes": filtered_nodes,
+    #     "edges": filtered_edges
+    # }
+    return elements, layout, stylesheet, stylesheet, None, update_graph_store
 
 
 @myapp.callback(

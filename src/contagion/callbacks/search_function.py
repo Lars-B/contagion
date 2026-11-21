@@ -25,7 +25,7 @@ def search_nodes(query, graph_data, elements):
         if "source" not in el["data"]
     }
 
-    logger.debug(f'we are here {displayed_ids}')
+    # logger.debug(f'we are here {nodes}')
 
     matches = []
     for node in nodes:
@@ -33,23 +33,34 @@ def search_nodes(query, graph_data, elements):
         # todo could have different categories of matches, ones with partial others with full matches?
         for label in node_info:
             added = False
-            if query in node_info[label] or query == node_info[label]:
+            if (query.lower() in node_info[label].lower() or
+                    query == node_info[label]):
                 # todo some more detail on how to match things in here...
-                matches.append(node_info.get('id', None))
+                matches.append(
+                    {
+                        'nid': node_info.get('id', None),
+                        'nshape': node_info.get('shape', None),
+                    }
+                )
                 added = True
             if added:
                 break
-    logger.info(f'we found {len(matches)} matches, they are {matches}')
+    logger.debug(f'we found {len(matches)} matches, they are {matches}')
     return matches
 
 
 def build_search_rules(node_ids):
+    logger.debug(f'node ids: {node_ids}')
     return [
-        {"selector": f'node[id = "{nid}"]',
+        {"selector": f'node[id = "{nid['nid']}"]',
          "style": {"opacity": 1,
                    "underlay-color": "#00b4d8",
                    "underlay-padding": 8,
-                   "underlay-opacity": 0.6}}
+                   "underlay-opacity": 0.6,
+                   # TODO somehow this is not working for shapes
+                   #  except circle and square, do i need to load something?
+                   "underlay-shape": nid['nshape']}
+         }
         for nid in node_ids
     ]
 
@@ -74,6 +85,7 @@ def render_highlights(base, clicked_id, search_ids, tap_node):
         return stylesheet
 
     stylesheet += FADE_RULES
+
     if search_ids:
         stylesheet += build_search_rules(search_ids)
     if clicked_id and tap_node and tap_node["data"]["id"] == clicked_id:
