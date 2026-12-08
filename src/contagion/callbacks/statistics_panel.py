@@ -6,6 +6,8 @@ from contagion.graph_statistics import build_graph, calculate_graph_statistics, 
     calculate_metadata_statistics, graph_statistics_component, metadata_statistics_components
 from contagion.ids import GraphStatistics
 
+from contagion.config import StatsPanelConfig
+
 
 @myapp.callback(
     Output(GraphStatistics.PANEL, "is_open"),
@@ -34,11 +36,11 @@ def update_statistics(is_open, elements):
     metadata_stats = calculate_metadata_statistics(graph)
 
     return [
-        html.H3("Graph Statistics"),
+        html.H3("Graph Statistics", style={"fontSize": f"{StatsPanelConfig.HEADER_FONT_SIZE}px"}),
         graph_statistics_component(graph_stats),
 
         html.Br(),
         html.Hr(),
-        html.H3("Metadata"),
+        html.H3("Metadata", style={"fontSize": f"{StatsPanelConfig.HEADER_FONT_SIZE}px"}),
         *metadata_statistics_components(metadata_stats),
     ]

@@ -66,16 +66,16 @@ class NodeConfig:
         )
     }
 
-    LABEL_OUTLINE_WIDTH = 0.5
+    LABEL_OUTLINE_WIDTH = 1
 
     class LightMode:
-        LABEL_COLOR = "#FFF"
-        LABEL_OUTLINE_COLOR = "#000"
+        LABEL_COLOR = "#242424"
+        LABEL_OUTLINE_COLOR = "#FFFFFF"
         DEFAULT_NODE_COLOR = "#FFFACD"
 
     class DarkMode:
-        LABEL_COLOR = "#FFF"
-        LABEL_OUTLINE_COLOR = "#000"
+        LABEL_COLOR = "#F0F0F0"
+        LABEL_OUTLINE_COLOR = "#252525"
         DEFAULT_NODE_COLOR = "#BDB76B"
 
     DEFAULT_SHAPE_SELECTION = 'adaptive'
@@ -131,3 +131,6 @@ class GraphConfig:
 class StatsPanelConfig:
     MIN_CATEGORIES = 2
     MAX_CATEGORIES = 10
+    # Font size in pixel (px) inserted into html style
+    HEADER_FONT_SIZE = 35
+    TEXT_FONT_SIZE = 30

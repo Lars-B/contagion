@@ -105,7 +105,7 @@ def calculate_graph_statistics(graph):
         node
         for node in graph.nodes
         if graph.in_degree(node) == 0
-        and graph.out_degree(node) == 0
+           and graph.out_degree(node) == 0
     ]
 
     # ------------------------------------------------------------------
@@ -191,6 +191,7 @@ def calculate_graph_statistics(graph):
         "cycles": cycles,
     }
 
+
 # ---------------------------
 # Helper function here for now:
 # ---------------------------
@@ -268,11 +269,14 @@ def graph_statistics_component(stats):
         style_cell={
             "textAlign": "left",
             "padding": "5px",
+            "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
         },
         style_header={
             "fontWeight": "bold",
+            "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
         },
     )
+
 
 def calculate_metadata_statistics(graph):
     metadata = {}
@@ -346,7 +350,10 @@ def metadata_statistics_components(metadata_summary):
             components.append(html.Hr())
 
         components.append(
-            html.H4(key.capitalize())
+            html.H4(
+                key.capitalize(),
+                style={"fontSize": f"{StatsPanelConfig.HEADER_FONT_SIZE}px"},
+            )
         )
 
         # ----------------------------------------------------------
@@ -377,9 +384,11 @@ def metadata_statistics_components(metadata_summary):
                 style_cell={
                     "textAlign": "left",
                     "padding": "4px",
+                    "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
                 },
                 style_header={
                     "fontWeight": "bold",
+                    "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
                 },
                 style_table={
                     "marginBottom": "15px",
@@ -410,7 +419,10 @@ def metadata_statistics_components(metadata_summary):
             connectivity_data.append(row)
 
         components.append(
-            html.P("Connectivity")
+            html.P(
+                "Connectivity",
+                style={"fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px"}
+            )
         )
 
         components.append(
@@ -432,9 +444,11 @@ def metadata_statistics_components(metadata_summary):
                 style_cell={
                     "textAlign": "center",
                     "padding": "4px",
+                    "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
                 },
                 style_header={
                     "fontWeight": "bold",
+                    "fontSize": f"{StatsPanelConfig.TEXT_FONT_SIZE}px",
                 },
                 style_table={
                     "overflowX": "auto",
