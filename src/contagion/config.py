@@ -78,7 +78,7 @@ class NodeConfig:
     class DarkMode:
         LABEL_COLOR = "#F0F0F0"
         LABEL_OUTLINE_COLOR = "#252525"
-        DEFAULT_NODE_COLOR = "#4A9DAE"
+        DEFAULT_NODE_COLOR = "#BDB76B"
 
     DEFAULT_SHAPE_SELECTION = 'adaptive'
 

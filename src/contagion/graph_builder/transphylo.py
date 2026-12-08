@@ -157,10 +157,11 @@ def compute_mat_wiw_transphylo_mcmc_rds(record, burnin):
 
                 if 1 <= candidate <= n:
                     infectors_indirect[i] = candidate
-                    logger.debug(
-                        f"[sample {sample_idx}] indirect infector found:"
-                        f" {candidate} -> {i + 1}"
-                    )
+                    # This log is a lot and slows things down
+                    # logger.debug(
+                    #     f"[sample {sample_idx}] indirect infector found:"
+                    #     f" {candidate} -> {i + 1}"
+                    # )
 
                     break
 
