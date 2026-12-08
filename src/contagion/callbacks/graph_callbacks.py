@@ -137,7 +137,7 @@ def update_elements(graph_data, selected_edge_labels, selected_layout,
                       "style": get_edge_style(
                           annotation_field,
                           label_position,
-                          scale_edges,
+                          edges_scale_factor,
                           edge_color_toggle,
                           is_light_theme,
                           edge_label_font_size,

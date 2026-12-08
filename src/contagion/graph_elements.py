@@ -345,7 +345,7 @@ def resolve_node_shape(node, mode, terminal_nodes, seen_nodes):
         raise NotImplementedError(f"Unknown node shape mode: {mode}")
 
 
-def get_edge_style(annotation_field, label_position, scale_edges,
+def get_edge_style(annotation_field, label_position, edges_scale_factor,
                    color_by_label, is_light_theme, font_size,
                    toggle_arrows, edge_curve_style) -> dict:
     edge_style = {
@@ -369,18 +369,18 @@ def get_edge_style(annotation_field, label_position, scale_edges,
         edge_style["target-arrow-shape"] = "triangle-backcurve"
 
     # Edge width / arrow scaling
-    if scale_edges:
+    if edges_scale_factor != 1:
         edge_style["width"] = "data(weight)"
 
         if arrows_enabled:
             edge_style["arrow-scale"] = (
-                "mapData(data(weight), 0, 1, 0.5, 2)"
+                f"mapData(data(weight), 0, 1, 0.5, {edges_scale_factor})"
             )
     else:
         edge_style["width"] = EdgeConfig.NO_SCALE_DEFAULT
 
         if arrows_enabled:
-            edge_style["arrow-scale"] = 1
+            edge_style["arrow-scale"] = EdgeConfig.NO_SCALE_DEFAULT
 
     # Label positioning
     position_styles = {
