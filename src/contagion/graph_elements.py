@@ -354,7 +354,7 @@ def get_edge_style(annotation_field, label_position, edges_scale_factor,
         "color":
             EdgeConfig.LightMode.LABEL_COLOR if is_light_theme
             else EdgeConfig.DarkMode.LABEL_COLOR,
-        "text-outline-width": 0.2,
+        "text-outline-width": EdgeConfig.LABEL_OUTLINE_WIDTH,
         "text-outline-color":
             EdgeConfig.LightMode.LABEL_OUTLINE_COLOR if is_light_theme
             else EdgeConfig.DarkMode.LABEL_OUTLINE_COLOR,

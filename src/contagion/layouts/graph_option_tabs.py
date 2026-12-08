@@ -176,7 +176,7 @@ graph_option_tabs = dbc.Tabs(
                             {"label": "Below Edge", "value": "below"},
                             {"label": "Follow Edge", "value": "autorotate"},
                         ],
-                        value="center",
+                        value="autorotate",
                         clearable=False,
                         style={"marginBottom": "15px"}
                     )

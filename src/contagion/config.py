@@ -32,13 +32,15 @@ class EdgeConfig:
         )
     }
 
+    LABEL_OUTLINE_WIDTH = 1
+
     class LightMode:
-        LABEL_COLOR = "#000"
-        LABEL_OUTLINE_COLOR = "#000"
+        LABEL_COLOR = "#263238"
+        LABEL_OUTLINE_COLOR = "#FFFFFF"
 
     class DarkMode:
-        LABEL_COLOR = "#fff"
-        LABEL_OUTLINE_COLOR = "#ccc"
+        LABEL_COLOR = "#F1F5F9"
+        LABEL_OUTLINE_COLOR = "#263238"
 
 
 class NodeConfig:
@@ -71,12 +73,12 @@ class NodeConfig:
     class LightMode:
         LABEL_COLOR = "#242424"
         LABEL_OUTLINE_COLOR = "#FFFFFF"
-        DEFAULT_NODE_COLOR = "#FFFACD"
+        DEFAULT_NODE_COLOR = "#4A9DAE"
 
     class DarkMode:
         LABEL_COLOR = "#F0F0F0"
         LABEL_OUTLINE_COLOR = "#252525"
-        DEFAULT_NODE_COLOR = "#BDB76B"
+        DEFAULT_NODE_COLOR = "#4A9DAE"
 
     DEFAULT_SHAPE_SELECTION = 'adaptive'
 
